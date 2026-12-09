@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,7 +12,7 @@
 
 <header>
     <h1>Smart Waste Monitoring System</h1>
-    <p>Embedded Systems &bull; IoT &bull; Hardware Integration</p>
+    <p>Embedded Systems &bull; Electronics &bull; IoT</p>
 </header>
 
 <nav>
@@ -28,8 +27,8 @@
 
     <img class="hero-image"
          src="images/waste-final.jpg"
-         alt="Completed smart waste monitoring system"
-         onerror="this.hidden=true">
+         alt="Completed Smart Waste Monitoring System"
+         onerror="this.style.display='none'">
 
     <h2>Project Overview</h2>
 
@@ -40,17 +39,34 @@
     </p>
 
     <p>
-        The waste monitoring system uses an ESP32 microcontroller and
-        distance sensors to estimate how full a trash bin is. The system
-        displays live measurements through a wireless web dashboard
-        and automatically transmits data to a Supabase cloud database.
+        The system uses an ESP32 microcontroller and two distance sensors
+        to estimate how full a trash bin is. Measurements are displayed
+        through a wireless dashboard and automatically transmitted to
+        a Supabase cloud database.
     </p>
 
     <p>
-        Throughout development, the system progressed from a single
-        ultrasonic sensor prototype to a dual time-of-flight sensor
-        configuration with protective enclosures, calibration, and
-        measurement filtering.
+        Throughout development, the system progressed through three
+        prototypes, beginning with a basic ultrasonic sensor, transitioning
+        to a dual time-of-flight sensor configuration, and concluding with
+        a soldered hardware assembly incorporating custom 3D-printed
+        sensor holders and protective enclosures.
+    </p>
+
+    <p>
+        <strong>Course:</strong> Introduction to Engineering
+    </p>
+
+    <p>
+        <strong>Institution:</strong> Laney College
+    </p>
+
+    <p>
+        <strong>Year:</strong> 2026
+    </p>
+
+    <p>
+        <strong>Status:</strong> Functional prototype complete
     </p>
 
 </section>
@@ -61,17 +77,19 @@
 
     <p>
         Develop a functional waste monitoring system capable of estimating
-        trash bin fullness, reducing measurement fluctuations, and providing
-        wireless access to sensor data.
+        trash bin fullness without requiring manual inspection, while
+        gaining practical experience with embedded systems, electronics,
+        mechanical design, programming, and wireless communication.
     </p>
 
     <ul>
-        <li>Measure waste levels without manual inspection.</li>
+        <li>Measure waste levels using distance sensors.</li>
         <li>Account for uneven waste surfaces.</li>
-        <li>Support different trash bin dimensions.</li>
-        <li>Provide real-time access to sensor measurements.</li>
-        <li>Transmit measurement data to a cloud database.</li>
-        <li>Protect electronic components using enclosures.</li>
+        <li>Reduce fluctuations in sensor measurements.</li>
+        <li>Develop a calibration system for different trash bins.</li>
+        <li>Provide wireless access to live measurements.</li>
+        <li>Transmit measurements to a cloud database.</li>
+        <li>Integrate electronics into protective 3D-printed enclosures.</li>
     </ul>
 
 </section>
@@ -82,27 +100,31 @@
 
     <img class="hero-image"
          src="images/waste-prototype-1.jpg"
-         alt="Initial HC-SR04 ultrasonic sensor prototype"
-         onerror="this.hidden=true">
+         alt="HC-SR04 ultrasonic sensor prototype"
+         onerror="this.style.display='none'">
 
     <p>
-        The first prototype utilized an ESP32 microcontroller and an
-        HC-SR04 ultrasonic distance sensor. The purpose of this prototype
-        was to establish the feasibility of measuring waste levels
-        using distance measurements.
+        The first prototype consisted of an ESP32 microcontroller and an
+        HC-SR04 ultrasonic distance sensor. This prototype was developed
+        to establish the feasibility of using distance measurements to
+        estimate waste levels inside a trash bin.
     </p>
 
     <p>
-        The HC-SR04 calculates distance by transmitting an ultrasonic
-        pulse and measuring the time required for its reflection to
-        return to the sensor.
+        The HC-SR04 measures distance by transmitting ultrasonic pulses
+        and measuring the time required for their reflections to return
+        to the sensor.
     </p>
 
     <p>
-        This prototype established the foundation for distance
-        measurement, microcontroller programming, and sensor integration.
-        However, measuring from a single location limited the system's
-        ability to account for uneven waste surfaces.
+        Although the initial prototype successfully measured distance,
+        relying on a single measurement point limited its ability to
+        account for uneven waste surfaces.
+    </p>
+
+    <p>
+        This prototype provided the foundation for the development of
+        the second sensor configuration.
     </p>
 
     <h3>Hardware Components</h3>
@@ -121,111 +143,175 @@
 
     <img class="hero-image"
          src="images/waste-prototype-2.jpg"
-         alt="Dual VL53L0X distance sensor prototype"
-         onerror="this.hidden=true">
+         alt="Dual VL53L0X sensor prototype"
+         onerror="this.style.display='none'">
 
     <p>
-        The second prototype replaced the HC-SR04 ultrasonic sensor
-        with two VL53L0X time-of-flight distance sensors.
+        The second prototype replaced the HC-SR04 ultrasonic sensor with
+        two VL53L0X time-of-flight distance sensors.
     </p>
 
     <p>
-        The dual-sensor configuration measures waste levels at two
-        different locations inside the trash bin. This provides a more
-        representative estimate of the waste surface compared with
-        relying on a single measurement point.
+        The VL53L0X sensors measure distance using infrared light.
+        Using two sensors allows the system to collect measurements
+        from different locations inside the trash bin, providing a more
+        representative estimate of the waste surface.
     </p>
 
     <p>
-        Both sensors communicate with the ESP32 through a shared I2C
-        communication bus. Separate XSHUT connections allow the
-        microcontroller to initialize each sensor independently and
-        assign unique I2C addresses.
+        Both sensors communicate through a shared I2C bus. Since the
+        sensors have identical default addresses, separate XSHUT
+        connections were used to initialize each sensor independently
+        and assign unique communication addresses.
     </p>
 
-    <h3>Hardware Pinout</h3>
+    <p>
+        During development, several sensor communication issues were
+        encountered. Serial diagnostics and I2C address scanning helped
+        identify wiring problems and verify successful communication
+        between the ESP32 and both sensors.
+    </p>
 
-    <table border="1" cellpadding="10" cellspacing="0"
-           style="width:100%; border-collapse:collapse;">
+    <h3>Hardware Components</h3>
 
-        <thead>
-            <tr>
-                <th>Connection</th>
-                <th>Sensor 1</th>
-                <th>Sensor 2</th>
-            </tr>
-        </thead>
+    <ul>
+        <li>ESP32 DevKit microcontroller</li>
+        <li>Two VL53L0X time-of-flight distance sensors</li>
+        <li>Connecting wires</li>
+    </ul>
 
-        <tbody>
-            <tr>
-                <td>VIN</td>
-                <td>3.3V</td>
-                <td>3.3V</td>
-            </tr>
+    <h3>Sensor Pin Configuration</h3>
 
-            <tr>
-                <td>GND</td>
-                <td>GND</td>
-                <td>GND</td>
-            </tr>
-
-            <tr>
-                <td>SDA</td>
-                <td>GPIO21</td>
-                <td>GPIO21</td>
-            </tr>
-
-            <tr>
-                <td>SCL</td>
-                <td>GPIO22</td>
-                <td>GPIO22</td>
-            </tr>
-
-            <tr>
-                <td>XSHUT</td>
-                <td>GPIO25</td>
-                <td>GPIO26</td>
-            </tr>
-
-            <tr>
-                <td>I2C Address</td>
-                <td>0x30</td>
-                <td>0x31</td>
-            </tr>
-        </tbody>
-
-    </table>
+    <ul>
+        <li>Power: 3.3V</li>
+        <li>Ground: Common GND</li>
+        <li>SDA: GPIO21</li>
+        <li>SCL: GPIO22</li>
+        <li>Sensor 1 XSHUT: GPIO25</li>
+        <li>Sensor 2 XSHUT: GPIO26</li>
+        <li>Sensor 1 I2C address: 0x30</li>
+        <li>Sensor 2 I2C address: 0x31</li>
+    </ul>
 
 </section>
 
 <section>
 
-    <h2>Enclosure Design and Hardware Integration</h2>
+    <h2>Prototype 3: Final Hardware Assembly</h2>
+
+    <img class="hero-image"
+         src="images/waste-prototype-3.jpg"
+         alt="Final soldered waste monitoring prototype"
+         onerror="this.style.display='none'">
+
+    <p>
+        The third prototype focused on transitioning the system from
+        an experimental sensor configuration into a fully assembled
+        hardware prototype.
+    </p>
+
+    <p>
+        The electronic connections were soldered to create more permanent
+        connections and reduce reliance on temporary wiring. Both VL53L0X
+        sensors were connected to the ESP32 microcontroller and installed
+        inside custom 3D-printed sensor holders.
+    </p>
+
+    <p>
+        The protective holders were incorporated to support sensor
+        positioning, protect the electronic components, and organize
+        the wiring throughout the system.
+    </p>
+
+    <p>
+        This stage brought together the electronic hardware, mechanical
+        components, embedded software, wireless dashboard, and cloud
+        database integration into one functional prototype.
+    </p>
+
+    <h3>Final Assembly Features</h3>
+
+    <ul>
+        <li>Permanent soldered electronic connections</li>
+        <li>Integrated ESP32 microcontroller</li>
+        <li>Dual VL53L0X time-of-flight sensors</li>
+        <li>Custom 3D-printed sensor holders</li>
+        <li>Protective electronic enclosures</li>
+        <li>Integrated wiring and electronic components</li>
+        <li>Wireless monitoring and cloud database communication</li>
+    </ul>
 
     <div class="gallery">
 
-        <img src="images/waste-enclosure.jpg"
-             alt="Protective enclosure"
-             onerror="this.hidden=true">
+        <img src="images/waste-soldering.jpg"
+             alt="Soldered electronic connections"
+             onerror="this.style.display='none'">
 
         <img src="images/waste-wiring.jpg"
-             alt="Internal electronic wiring"
-             onerror="this.hidden=true">
+             alt="Final integrated electronic wiring"
+             onerror="this.style.display='none'">
+
+        <img src="images/waste-enclosure.jpg"
+             alt="Assembled sensor holder"
+             onerror="this.style.display='none'">
 
     </div>
 
+</section>
+
+<section>
+
+    <h2>3D-Printed Enclosure Design</h2>
+
     <p>
-        Protective enclosures were incorporated into the system to
-        organize the electronic components, protect the wiring,
-        and support sensor placement.
+        As part of the mechanical development of the waste monitoring
+        system, I produced three different 3D-printed case designs
+        for the electronic components and distance sensors.
     </p>
 
     <p>
-        During hardware integration, several wiring and communication
-        issues were encountered. Serial diagnostics and I2C address
-        scanning were used to identify connection problems and verify
-        successful communication with both sensors.
+        The enclosure development focused on component fitment,
+        sensor positioning, wire management, accessibility,
+        and protection of the electronic hardware.
     </p>
+
+    <h3>Enclosure Design 1</h3>
+
+    <img class="hero-image"
+         src="images/waste-case-1.jpg"
+         alt="First 3D-printed enclosure design"
+         onerror="this.style.display='none'">
+
+    <h3>Enclosure Design 2</h3>
+
+    <img class="hero-image"
+         src="images/waste-case-2.jpg"
+         alt="Second 3D-printed enclosure design"
+         onerror="this.style.display='none'">
+
+    <h3>Enclosure Design 3</h3>
+
+    <img class="hero-image"
+         src="images/waste-case-3.jpg"
+         alt="Third 3D-printed enclosure design"
+         onerror="this.style.display='none'">
+
+    <p>
+        Producing multiple enclosure designs provided practical
+        experience with additive manufacturing, mechanical integration,
+        component packaging, and iterative engineering design.
+    </p>
+
+    <h3>Design Considerations</h3>
+
+    <ul>
+        <li>Electronic component dimensions and fitment</li>
+        <li>Sensor positioning and unobstructed measurement openings</li>
+        <li>Wire routing and accessibility</li>
+        <li>Protection of electronic components</li>
+        <li>Ease of assembly and maintenance</li>
+        <li>3D printing and manufacturing constraints</li>
+    </ul>
 
 </section>
 
@@ -235,40 +321,38 @@
 
     <p>
         The firmware was developed in C++ using the Arduino IDE.
-        The ESP32 manages sensor initialization, distance measurements,
-        data processing, wireless communication, and database uploads.
+        The ESP32 handles sensor initialization, distance measurements,
+        data processing, calibration, and wireless communication.
     </p>
 
     <h3>Measurement Filtering</h3>
 
     <p>
-        Initial distance measurements exhibited fluctuations that caused
-        the displayed waste level to change frequently.
-    </p>
-
-    <p>
-        To improve measurement stability, the firmware incorporates
-        a nine-sample median filter followed by exponential smoothing.
-        A display deadband reduces unnecessary changes in the
-        displayed measurements.
+        To reduce fluctuations in the sensor measurements, a nine-sample
+        median filter and exponential smoothing were implemented.
+        Additional display stabilization was introduced to prevent
+        unnecessary changes in the displayed measurements.
     </p>
 
     <h3>Automatic Calibration</h3>
 
     <p>
-        The system includes an empty-bin calibration feature that
-        determines the reference depth for each sensor. These values
-        are stored in the ESP32's nonvolatile memory, allowing the
-        calibration to remain available after restarting the device.
+        An empty-bin calibration feature allows the system to determine
+        the reference depth of each sensor. Calibration values are stored
+        in nonvolatile memory so they remain available after the ESP32
+        is restarted.
     </p>
+
+    <h3>Fullness Estimation</h3>
 
     <p>
         Individual sensor measurements are converted into estimated
         fullness percentages using their respective calibration values.
-        The two percentages are then averaged to estimate overall fullness.
+        The two percentages are then averaged to estimate overall
+        trash bin fullness.
     </p>
 
-    <h3>Technical Specifications</h3>
+    <h3>System Specifications</h3>
 
     <ul>
         <li>Microcontroller: ESP32 DevKit</li>
@@ -290,26 +374,26 @@
 
     <img class="hero-image"
          src="images/waste-dashboard.png"
-         alt="Smart waste monitoring web dashboard"
-         onerror="this.hidden=true">
+         alt="Wireless waste monitoring dashboard"
+         onerror="this.style.display='none'">
 
     <p>
-        A local web dashboard was developed using HTML, CSS,
-        and JavaScript. The dashboard is hosted directly on the
-        ESP32 and provides access to live sensor measurements
-        through a wireless connection.
+        A web dashboard was developed using HTML, CSS, and JavaScript
+        and is hosted directly on the ESP32. The dashboard allows users
+        to monitor sensor measurements through a wireless connection
+        without requiring access to the Arduino IDE.
     </p>
 
     <p>
-        The dashboard allows users to monitor the system without
-        connecting the ESP32 to a computer or opening the
-        Arduino IDE serial monitor.
+        The interface provides access to individual sensor measurements,
+        overall estimated fullness, calibration controls, and system
+        communication status.
     </p>
 
     <h3>Dashboard Features</h3>
 
     <ul>
-        <li>Overall estimated trash bin fullness</li>
+        <li>Estimated overall trash bin fullness</li>
         <li>Individual sensor distance measurements</li>
         <li>Individual sensor fullness percentages</li>
         <li>Waste surface height difference</li>
@@ -326,22 +410,27 @@
     <h2>Cloud Database Integration</h2>
 
     <p>
-        The ESP32 communicates with a Supabase cloud database
-        through an HTTPS REST API.
-    </p>
-
-    <p>
-        Filtered average distance measurements are automatically
-        transmitted to the database every 60 seconds when a valid
-        measurement and network connection are available.
+        The ESP32 communicates with a Supabase cloud database through
+        an HTTPS REST API. Filtered average distance measurements are
+        transmitted every 60 seconds when valid measurements and a
+        network connection are available.
     </p>
 
     <p>
         Each database entry contains a device identifier, distance
         measurement, object detection status, and timestamp.
-        This provides a foundation for historical data analysis
+        This establishes a foundation for historical data analysis
         and future deployment across multiple trash bins.
     </p>
+
+    <h3>Database Information</h3>
+
+    <ul>
+        <li>Device identifier</li>
+        <li>Filtered average distance measurement</li>
+        <li>Object detection status</li>
+        <li>Measurement timestamp</li>
+    </ul>
 
 </section>
 
@@ -349,35 +438,40 @@
 
     <h2>Engineering Challenges</h2>
 
+    <p>
+        One of the main challenges encountered during development was
+        establishing reliable communication between multiple sensors
+        sharing the same I2C bus. Troubleshooting these issues strengthened
+        my understanding of sensor addressing, wiring, and microcontroller
+        communication.
+    </p>
+
+    <p>
+        Another challenge involved reducing fluctuations in distance
+        measurements. Obtaining a measurement is only one part of the
+        process; ensuring that the information is stable and useful
+        is equally important.
+    </p>
+
+    <p>
+        Transitioning from temporary wiring to soldered connections
+        also introduced additional mechanical and electrical integration
+        considerations. The components needed to fit inside their
+        protective enclosures while maintaining accessible wiring
+        and proper sensor positioning.
+    </p>
+
+    <h3>Challenges Addressed</h3>
+
     <ul>
-        <li>
-            Resolving identical default I2C addresses by assigning
-            independent addresses to each sensor.
-        </li>
-
-        <li>
-            Troubleshooting sensor initialization failures and
-            incorrect wiring connections.
-        </li>
-
-        <li>
-            Reducing measurement fluctuations through software
-            filtering and exponential smoothing.
-        </li>
-
-        <li>
-            Developing a calibration system capable of adapting
-            to different trash bin dimensions.
-        </li>
-
-        <li>
-            Integrating sensor measurements with a wireless
-            dashboard and cloud database.
-        </li>
-
-        <li>
-            Packaging the electronics into protective enclosures.
-        </li>
+        <li>Identical default sensor communication addresses</li>
+        <li>Sensor initialization and wiring problems</li>
+        <li>Fluctuating distance measurements</li>
+        <li>Uneven waste surfaces</li>
+        <li>Calibration for different trash bin dimensions</li>
+        <li>Permanent electronic connections through soldering</li>
+        <li>Mechanical integration of 3D-printed components</li>
+        <li>Wireless communication and database integration</li>
     </ul>
 
 </section>
@@ -388,53 +482,21 @@
 
     <ul>
         <li>Embedded systems programming</li>
-        <li>C++ and Arduino IDE</li>
+        <li>C++ and Arduino development</li>
         <li>ESP32 microcontroller development</li>
-        <li>Sensor integration</li>
-        <li>I2C communication</li>
+        <li>Sensor integration and I2C communication</li>
         <li>Digital signal filtering</li>
-        <li>Hardware prototyping</li>
-        <li>Electronics troubleshooting</li>
+        <li>Electronic circuit assembly</li>
+        <li>Soldering and permanent hardware connections</li>
+        <li>Hardware prototyping and troubleshooting</li>
+        <li>3D printing and additive manufacturing</li>
+        <li>Mechanical enclosure development</li>
+        <li>Hardware and software integration</li>
         <li>HTML, CSS, and JavaScript</li>
-        <li>REST API integration</li>
-        <li>Cloud database communication</li>
-        <li>Engineering documentation</li>
+        <li>REST API and cloud database integration</li>
+        <li>Technical documentation</li>
         <li>Team collaboration</li>
     </ul>
-
-</section>
-
-<section>
-
-    <h2>Photo Gallery</h2>
-
-    <div class="gallery">
-
-        <img src="images/waste-prototype-1.jpg"
-             alt="First ultrasonic prototype"
-             onerror="this.hidden=true">
-
-        <img src="images/waste-prototype-2.jpg"
-             alt="Second dual-sensor prototype"
-             onerror="this.hidden=true">
-
-        <img src="images/waste-enclosure.jpg"
-             alt="Electronic enclosure"
-             onerror="this.hidden=true">
-
-        <img src="images/waste-wiring.jpg"
-             alt="Internal wiring"
-             onerror="this.hidden=true">
-
-        <img src="images/waste-final.jpg"
-             alt="Completed waste monitoring system"
-             onerror="this.hidden=true">
-
-        <img src="images/waste-dashboard.png"
-             alt="Wireless monitoring dashboard"
-             onerror="this.hidden=true">
-
-    </div>
 
 </section>
 
@@ -445,8 +507,9 @@
     <ul>
         <li>Integrate battery-powered operation.</li>
         <li>Implement low-power operating modes.</li>
-        <li>Improve device authentication and database security.</li>
-        <li>Add offline data storage during network interruptions.</li>
+        <li>Improve enclosure durability and component protection.</li>
+        <li>Improve database security and device authentication.</li>
+        <li>Add offline measurement storage.</li>
         <li>Conduct long-term accuracy and reliability testing.</li>
         <li>Deploy multiple monitoring devices across campus.</li>
         <li>Develop historical waste-level analytics.</li>
@@ -460,29 +523,32 @@
     <h2>Key Takeaways</h2>
 
     <p>
-        This project strengthened my understanding of embedded systems,
-        sensor integration, wireless communication, and hardware
-        troubleshooting.
+        This project strengthened my understanding of how hardware,
+        software, sensors, mechanical components, and wireless
+        communication can work together to solve a practical
+        engineering problem.
     </p>
 
     <p>
-        Developing multiple prototypes demonstrated the importance
-        of iterative engineering design. Each stage introduced new
-        challenges that required testing, troubleshooting, and
-        improvements to both hardware and software.
+        Developing three different prototypes taught me the importance
+        of iterative engineering design. Each prototype introduced new
+        challenges that required testing, troubleshooting, and improvements
+        to both the hardware and software.
     </p>
 
     <p>
-        The final system demonstrates how microcontrollers, sensors,
-        software, and cloud infrastructure can work together to
-        address a practical engineering problem.
+        Producing multiple 3D-printed enclosure designs and transitioning
+        from temporary wiring to soldered electronic connections also
+        provided valuable experience with mechanical integration and
+        the process of turning an experimental circuit into a more
+        complete engineering prototype.
     </p>
 
     <p>
-        The system is a functional prototype. Further testing is
-        required to quantify measurement accuracy and long-term
-        reliability. The estimated fullness represents waste surface
-        height rather than a direct measurement of volume or mass.
+        The completed system demonstrates a functional waste monitoring
+        prototype. Further testing is needed to quantify measurement
+        accuracy and long-term reliability. The system estimates waste
+        surface height rather than directly measuring waste volume.
     </p>
 
     <a class="button" href="projects.html">Back to Projects</a>
