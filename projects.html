@@ -1,13 +1,11 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Engineering Projects | Roberto Rivas</title>
-
     <link rel="stylesheet" href="styles.css">
 </head>
 
@@ -39,6 +37,75 @@
         electronics, flight testing, and technical problem-solving.
     </p>
 
+    <!-- SMART WASTE MONITORING SYSTEM -->
+
+    <div class="project-card">
+        <h3>Smart Waste Monitoring System</h3>
+
+        <p>
+            <strong>Laney College | Introduction to Engineering | 2026</strong>
+        </p>
+
+        <!-- Add project photograph here -->
+
+        <p>
+            Developed an intelligent waste monitoring system as part of
+            a team engineering project focused on addressing solid waste
+            management at Laney College.
+        </p>
+
+        <p>
+            The project progressed from an initial HC-SR04 ultrasonic
+            sensor prototype to a dual VL53L0X time-of-flight sensor
+            configuration controlled by an ESP32 microcontroller.
+        </p>
+
+        <p>
+            The dual-sensor configuration collects measurements from
+            two locations inside the trash bin to better account for
+            uneven waste surfaces.
+        </p>
+
+        <p>
+            The final system incorporates automatic empty-bin calibration,
+            persistent calibration storage, measurement filtering,
+            protective enclosures, a real-time wireless dashboard,
+            and automatic data transmission to a Supabase cloud database.
+        </p>
+
+        <h4>Technical Specifications</h4>
+
+        <ul>
+            <li>ESP32 microcontroller</li>
+            <li>Two VL53L0X time-of-flight distance sensors</li>
+            <li>Independent I2C sensor addresses</li>
+            <li>One-second measurement interval</li>
+            <li>60-second cloud database upload interval</li>
+            <li>Nine-sample median filtering</li>
+            <li>Exponential measurement smoothing</li>
+            <li>Persistent empty-bin calibration</li>
+            <li>Real-time wireless web dashboard</li>
+            <li>Supabase REST API integration</li>
+        </ul>
+
+        <p>
+            <strong>Skills:</strong> Embedded systems, C++, ESP32,
+            sensor integration, I2C communication, electronics,
+            hardware prototyping, IoT, HTML, CSS, JavaScript,
+            REST APIs, SQL, and technical troubleshooting.
+        </p>
+
+        <p>
+            <strong>Status:</strong> Functional prototype complete
+        </p>
+
+        <a class="button" href="waste-monitor.html">
+            View Full Project
+        </a>
+    </div>
+
+    <!-- DIY BRUSHLESS QUADCOPTER -->
+
     <div class="project-card">
 
         <h3>Brushless Quadcopter Flight Test Platform</h3>
@@ -63,7 +130,22 @@
         </p>
 
         <p>
+<<<<<<< HEAD
             <strong>Status:</strong> Flight testing complete
+=======
+            <strong>Status:</strong> Flight testing in progress
+        </p>
+    </div>
+
+    <!-- PLA FILAMENT ENVIRONMENTAL MONITOR -->
+
+    <div class="project-card">
+        <h3>PLA Filament Environmental Monitor</h3>
+
+        <p>
+            Designed and built an Arduino-based humidity and temperature
+            monitor to evaluate room conditions for storing PLA filament.
+>>>>>>> d4d1be7 (Add smart waste monitoring project)
         </p>
 
         <a class="button" href="drone.html">View Project</a>
